@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Category Filter</title>
+  <link rel="stylesheet" href="Experiment1_2_2.css">
+</head>
+<body>
+
+<div class="container">
+  <header class="filter-head">
+    <h2>Product List</h2>
+    <div>
+      <label for="filter">Category:</label>
+      <select id="filter" onchange="filterProducts()">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+        <option value="books">Books</option>
+      </select>
+    </div>
+  </header>
+
+  <hr>
+
+  <div class="products" id="productBox">
+    <div class="card electronics">
+      <h4>Wireless Headphones</h4>
+      <p class="category">Electronics</p>
+      <p class="price">$990</p>
+    </div>
+
+    <div class="card clothing">
+      <h4>Denim Jacket</h4>
+      <p class="category">Clothing</p>
+      <p class="price">$59</p>
+    </div>
+
+    <div class="card clothing">
+      <h4>Saree</h4>
+      <p class="category">Clothing</p>
+      <p class="price">$250</p>
+    </div>
+
+    <div class="card fashion">
+      <h4>Bags</h4>
+      <p class="category">Fashion</p>
+      <p class="price">$1500</p>
+    </div>
+
+    <div class="card clothing">
+      <h4>Nike Sneakers</h4>
+      <p class="category">Clothing</p>
+      <p class="price">$800</p>
+    </div>
+  </div>
+
+  <div id="empty" class="empty-state hidden">
+    No products available
+  </div>
+</div>
+
+<script>
+function filterProducts() {
+  const selected = document.getElementById("filter").value;
+  const cards = document.getElementsByClassName("card");
+  const empty = document.getElementById("empty");
+  let count = 0;
+
+  for (let card of cards) {
+    if (selected === "all" || card.classList.contains(selected)) {
+      card.style.display = "block";
+      count++;
+    } else {
+      card.style.display = "none";
+    }
+  }
+
+  empty.classList.toggle("hidden", count !== 0);
+}
+</script>
+
+</body>
+</html>
